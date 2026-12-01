@@ -5,12 +5,12 @@
    resta nascosto. Si aggiorna da solo ogni giorno (usa la data del telefono). */
 (function () {
   var ORARIO = {
-    1: [],
-    2: [],
-    3: [],
-    4: [],
-    5: [],
-    6: [],
+    1: [["08:00", "Ed. Fisica"], ["10:00", "Matematica"], ["11:10", "Inglese"], ["12:00", "G.P.O.I."]],
+    2: [["08:00", "Italiano"], ["09:00", "Storia"], ["10:00", "Inglese"], ["11:10", "Matematica"], ["12:00", "Lab. Sistemi e reti"]],
+    3: [["08:00", "Sistemi e reti"], ["09:00", "G.P.O.I."], ["10:00", "Lab. Informatica"], ["12:00", "Italiano"]],
+    4: [["08:00", "Storia"], ["09:00", "Lab. T.P.S.I.T."], ["11:10", "Sistemi e reti"], ["12:00", "Informatica"], ["13:00", "Lab. G.P.O.I."]],
+    5: [["08:00", "Inglese"], ["09:00", "Religione"], ["10:00", "Italiano"], ["11:10", "Italiano"], ["12:00", "Informatica"]],
+    6: [["08:00", "Lab. T.P.S.I.T."], ["09:00", "Lab. Informatica"], ["11:10", "Matematica"], ["12:00", "T.P.S.I.T."]],
     0: []
   };
 
