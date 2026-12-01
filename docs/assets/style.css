@@ -510,6 +510,16 @@ details .note { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 1
 .soon .n { font: 500 19px var(--serif); color: var(--muted); }
 .soon .d { font: 14px var(--sans); color: var(--dim); text-align: right; }
 
+/* orario di oggi e domani */
+.orario[hidden] { display: none; }
+.day { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 6px; font: 650 18px var(--sans); color: var(--text); }
+.day small { font: 400 14px var(--sans); color: var(--muted); }
+.orario-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.orario-list li { display: flex; align-items: baseline; gap: 16px; min-height: 48px; padding: 10px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.orario-list .t { flex: none; width: 56px; font: 400 15px var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+.orario-list .m { font: 500 18px/1.3 var(--serif); color: var(--text); }
+.orario-list .none .m { font: 400 16px var(--sans); color: var(--dim); }
+
 .site-foot {
   margin-top: 56px;
   padding: 0 0 calc(30px + env(safe-area-inset-bottom));
