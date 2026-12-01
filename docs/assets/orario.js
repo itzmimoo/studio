@@ -5,12 +5,12 @@
    resta nascosto. Si aggiorna da solo ogni giorno (usa la data del telefono). */
 (function () {
   var ORARIO = {
-    1: [["08:00", "10:00", "Ed. Fisica"], ["10:00", "11:00", "Matematica"], ["11:10", "12:00", "Inglese"], ["12:00", "13:00", "G.P.O.I."]],
-    2: [["08:00", "09:00", "Italiano"], ["09:00", "10:00", "Storia"], ["10:00", "11:00", "Inglese"], ["11:10", "12:00", "Matematica"], ["12:00", "13:50", "Lab. Sistemi e reti"]],
-    3: [["08:00", "09:00", "Sistemi e reti"], ["09:00", "10:00", "G.P.O.I."], ["10:00", "12:00", "Lab. Informatica"], ["12:00", "13:00", "Italiano"]],
-    4: [["08:00", "09:00", "Storia"], ["09:00", "11:00", "Lab. T.P.S.I.T."], ["11:10", "12:00", "Sistemi e reti"], ["12:00", "13:00", "Informatica"], ["13:00", "13:50", "Lab. G.P.O.I."]],
+    1: [["08:00", "09:00", "Ed. Fisica"], ["09:00", "10:00", "Ed. Fisica"], ["10:00", "11:00", "Matematica"], ["11:10", "12:00", "Inglese"], ["12:00", "13:00", "G.P.O.I."]],
+    2: [["08:00", "09:00", "Italiano"], ["09:00", "10:00", "Storia"], ["10:00", "11:00", "Inglese"], ["11:10", "12:00", "Matematica"], ["12:00", "13:00", "Lab. Sistemi e reti"], ["13:00", "13:50", "Lab. Sistemi e reti"]],
+    3: [["08:00", "09:00", "Sistemi e reti"], ["09:00", "10:00", "G.P.O.I."], ["10:00", "11:00", "Lab. Informatica"], ["11:10", "12:00", "Lab. Informatica"], ["12:00", "13:00", "Italiano"]],
+    4: [["08:00", "09:00", "Storia"], ["09:00", "10:00", "Lab. T.P.S.I.T."], ["10:00", "11:00", "Lab. T.P.S.I.T."], ["11:10", "12:00", "Sistemi e reti"], ["12:00", "13:00", "Informatica"], ["13:00", "13:50", "Lab. G.P.O.I."]],
     5: [["08:00", "09:00", "Inglese"], ["09:00", "10:00", "Religione"], ["10:00", "11:00", "Italiano"], ["11:10", "12:00", "Italiano"], ["12:00", "13:00", "Informatica"]],
-    6: [["08:00", "09:00", "Lab. T.P.S.I.T."], ["09:00", "11:00", "Lab. Informatica"], ["11:10", "12:00", "Matematica"], ["12:00", "13:00", "T.P.S.I.T."]],
+    6: [["08:00", "09:00", "Lab. T.P.S.I.T."], ["09:00", "10:00", "Lab. Informatica"], ["10:00", "11:00", "Lab. Informatica"], ["11:10", "12:00", "Matematica"], ["12:00", "13:00", "T.P.S.I.T."]],
     0: []
   };
 
@@ -24,14 +24,11 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function mins(t) { var a = t.split(':'); return +a[0] * 60 + +a[1]; }
-
   function day(label, d) {
     var lessons = ORARIO[d.getDay()] || [];
     var rows = lessons.length
       ? lessons.map(function (l) {
-          var dbl = mins(l[1]) - mins(l[0]) >= 110 ? ' class="dbl"' : '';
-          return '<li' + dbl + '><span class="t">' + esc(l[0]) + '<small>' + esc(l[1]) + '</small></span><span class="m">' + esc(l[2]) + '</span></li>';
+          return '<li><span class="t">' + esc(l[0]) + '<small>' + esc(l[1]) + '</small></span><span class="m">' + esc(l[2]) + '</span></li>';
         }).join('')
       : '<li class="none"><span class="m">Nessuna lezione</span></li>';
     return '<h3 class="day"><span>' + label + '</span><small>' + giorni[d.getDay()] + ' ' + d.getDate() + ' ' + mesi[d.getMonth()] + '</small></h3>' +
